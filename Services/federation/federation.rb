@@ -20,13 +20,8 @@ federation_service.on(:resume, {:description => "Federation Service Resume", :us
 end
 # ### Define Internal Service Control Events:
 federation_service.on(:at_start, {:description => "Federation Startup", :usage => "{ :at_start => (service-object) }"}) do |service, credential|
-  # GXG_FEDERATION = {:title => "Untitled", :uuid => nil, :access_url => nil, :available => {}, :connections => {}}
-    ::GxG::GXG_FEDERATION_SAFETY.synchronize {
-      ::GxG::GXG_FEDERATION[:uuid] = federation_service.configuration[:uuid]
-      ::GxG::GXG_FEDERATION[:title] = federation_service.configuration[:title]
-      # ::GxG::SERVICES[:www].configuration[:relative_url]
-      ::GxG::GXG_FEDERATION[:access_url] = federation_service.configuration[:access_url]
-    }
+  ::GxG::federation_uuid =  federation_service.configuration[:uuid]
+  ::GxG::federation_title =  federation_service.configuration[:title]
     #
     {:result => true}
 end
@@ -41,8 +36,9 @@ end
 federation_service.on(:connect, {:description => "Federation Connect", :usage => "{ :connect => {:uuid => (uuid), :username => String, :password => String} }", :public => false}) do |data, credential|
     # {:uuid => localuuid, :title => localtitle, :access_url => localaccess, :bridge_challenge => @bridge_challenge}
     if ::GxG::valid_uuid?(data.to_s.to_sym)
-      ::GxG::CHANNELS.create_channel(data.to_s.to_sym)
-      ::GxG::GXG_FEDERATION_SAFETY.synchronize { {:result => {:uuid => ::GxG::GXG_FEDERATION[:uuid], :title => ::GxG::GXG_FEDERATION[:title]}} }
+      # ::GxG::CHANNELS.create_channel(data.to_s.to_sym)
+      # ::GxG::GXG_FEDERATION_SAFETY.synchronize { {:result => {:uuid => ::GxG::GXG_FEDERATION[:uuid], :title => ::GxG::GXG_FEDERATION[:title]}} }
+      {:result => {:uuid => ::GxG::federation_uuid(), :title => ::GxG::federation_title()}}
     else
       {:result => nil}
     end

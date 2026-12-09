@@ -1830,10 +1830,13 @@ core_service.on(:at_start, {:description => "System Service Layer Startup", :usa
       end
     end
     #
+    ::GxG::federation_status = :available
   end
 end
 core_service.on(:at_stop, {:description => "System Service Layer Shutdown", :usage => "{ :at_stop => (service-object) }", :public => false}) do |service, credential|
   # ### Stop Services
+  ::GxG::federation_status = :unavailable
+  #
   ::GxG::Services::stop_order().each do |the_service_moniker|
     unless the_service_moniker == :core
       log_info("Stopping Service: #{the_service_moniker.inspect} ...")
