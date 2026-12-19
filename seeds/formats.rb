@@ -845,7 +845,7 @@ def seed_formats()
         end
         GxG::DB[:roles][:formats].format_update(the_format)
     end
-    #
+    # ### Library
     the_format = format_template.clone
     the_format[:uuid] = :"2884f52a-29fd-4ac6-add7-69f91f805fd3"
     the_format[:ufs] = "org.gxg.component.library"
@@ -861,7 +861,35 @@ def seed_formats()
         end
         GxG::DB[:roles][:formats].format_update(the_format)
     end
+    # ### Agent
+    # {
+    #   uuid: "554b1f0b-164c-4c9f-85d8-8a75238121d0",
+    #   type: :structure,
+    #   ufs: :"org.gxg.component.agent",
+    #   title: "Agent",
+    #   version: 0.0,
+    #   mime_types: "",
+    #   content: {component: "agent", type: "text/ruby", requirements: ["bootstrap"], options: {credential: "00000000-0000-4000-0000-000000000000"}, script: "", content: []}
+    # }
     #
+    the_format = format_template.clone
+    the_format[:uuid] = :"554b1f0b-164c-4c9f-85d8-8a75238121d0"
+    the_format[:ufs] = "org.gxg.component.agent"
+    the_format[:title] = "Agent"
+    the_format[:version] = 0.0001
+    the_format[:content] = lib_format.clone
+    the_format[:content][:requirements] << "bootstrap"
+    the_format[:content][:options][:credential] = "00000000-0000-4000-0000-000000000000"
+    if GxG::DB[:roles][:formats].format_list({:uuid => the_format[:uuid]}).size == 0
+        GxG::DB[:roles][:formats].format_create(the_format)
+    else
+        existing_format = GxG::DB[:roles][:formats].format_load({:uuid => the_format[:uuid]})
+        if existing_format
+            the_format[:version] = (((existing_format[:version] += 0.0001) * 10000.0).to_i.to_f / 10000.0)
+        end
+        GxG::DB[:roles][:formats].format_update(the_format)
+    end
+    # ### Application
     the_format = format_template.clone
     the_format[:uuid] = :"04ce09a6-c6e8-43d9-90e3-69f34d3be0a3"
     the_format[:ufs] = "org.gxg.component.application"
