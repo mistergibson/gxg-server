@@ -4,9 +4,9 @@ puts "Found Environment: #{::GxG::BOOTSTRAP[:environment].inspect}"
 # Platform Deps for native Gem builds:
 if [:ubuntu, :debian, :mint, :linux, :linuxmint].include?(::GxG::BOOTSTRAP[:environment])
   if RUBY_ENGINE == "jruby"
-    system("sudo apt-get install libpostgresql-jdbc-java libzmq5 libzmq3-dev")
+    system("sudo apt-get install libpostgresql-jdbc-java libzmq5 libzmq3-dev shared-mime-info")
   else
-    system("sudo apt-get install build-essential libssl-dev ruby2.5-dev libsqlite3-dev libmysqlclient-dev libpq-dev libzmq5 libzmq3-dev")
+    system("sudo apt-get install build-essential libssl-dev ruby2.5-dev libsqlite3-dev libmysqlclient-dev libpq-dev libzmq5 libzmq3-dev shared-mime-info")
   end
 end
 system("sudo jgem install #{(::File.dirname(__FILE__) << "/seeds/gxg-framework-current.gem")}")
