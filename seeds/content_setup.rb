@@ -2436,6 +2436,9 @@ module GxGwww
                         end
                     else
                         GxG::VFS.mkdir(the_path)
+                        unless GxG::VFS.exist?(the_path)
+                            raise Exception.new("Failed to create #{the_path.inspect}")
+                        end
                         GxG::VFS.set_permissions(the_path, :"00000000-0000-4000-0000-000000000000", {:read => true})
                     end
                 end
