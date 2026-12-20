@@ -1803,6 +1803,8 @@ core_service.on(:at_start, {:description => "System Service Layer Startup", :usa
     ::GxG::Engine::determine_event_allocations()
     ::GxG::Engine::determine_loads()
   end
+  # ### Load Agent Vocabularies
+  ::GxG::Agents::load_agent_vocabularies({})
   # ### Load Services
   if service.configuration()[:available]
     service.configuration()[:available].each do |moniker|

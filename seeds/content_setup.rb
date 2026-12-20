@@ -2446,6 +2446,36 @@ module GxGwww
             true
         end
         #
+        def self.populate_agent_vocabularies()
+            puts "Setting up default Agent Vocabularies ..."
+            the_db = ::GxG::DB[:roles][:software]
+            # ### Define default vocabularies
+            the_vocabulary = {
+                byte_array: [
+                    {class: "::GxG::ByteArray", blocklist: []}
+                ]
+            }
+            # ### Create if missing
+            the_vocabulary.each_pair do |the_title, classlist|
+                the_reference = the_db.uuid_list(::GxG::DB[:administrator],{ufs: "org.gxg.component.agent.vocabulary", title: (the_title.to_s)}).first
+                unless the_reference
+                    the_record = new_structure(::GxG::DB[:administrator], {ufs: "org.gxg.component.agent.vocabulary"}, :software)
+                    the_record.wait_for_reservation()
+                    requirements = []
+                    classlist.each do |entry|
+                        requirements << {class: entry[:class].to_s, blocklist: entry[:blocklist].clone}
+                    end
+                    the_record.set_title(the_title.to_s)
+                    the_record[:requirements] = requirements
+                    the_record.save
+                    the_record.deactivate
+                end
+                #
+            end
+            #
+            true
+        end
+        #
         def self.populate_new_site()
             GxGwww::Setup::setup_formats()
             GxGwww::Setup::setup_content_dirs()
@@ -2459,6 +2489,8 @@ module GxGwww
             GxGwww::Setup::setup_browser_app()
             GxGwww::Setup::setup_index_page()
             GxGwww::Setup::setup_setup_page()
+            #
+            GxGwww::Setup::populate_agent_vocabularies()
             true
         end
         #

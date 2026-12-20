@@ -889,6 +889,39 @@ def seed_formats()
         end
         GxG::DB[:roles][:formats].format_update(the_format)
     end
+    # ### Agent Vocabulary
+    # {
+    #   uuid: "5432d385-aaae-4858-9967-7ced032784bb",
+    #   type: :structure,
+    #   ufs: :"org.gxg.component.agent.vocabulary",
+    #   title: "Agent Vocabulary",
+    #   version: 0.0,
+    #   mime_types: "",
+    #   content: {component: "vocabulary", type: "text/ruby", requirements: [], options: {}}
+    # }
+    #
+    the_format = format_template.clone
+    the_format[:uuid] = :"5432d385-aaae-4858-9967-7ced032784bb"
+    the_format[:ufs] = "org.gxg.component.agent.vocabulary"
+    the_format[:title] = "Agent Vocabulary"
+    the_format[:version] = 0.0001
+    the_format[:content] = lib_format.clone
+    #
+    the_format[:content][:component] = "vocabulary"
+    the_format[:content][:requirements] = []
+    the_format[:content][:options] = {}
+    tempvar = the_format[:content].delete(:script)
+    tempvar = the_format[:content].delete(:content)
+    #
+    if GxG::DB[:roles][:formats].format_list({:uuid => the_format[:uuid]}).size == 0
+        GxG::DB[:roles][:formats].format_create(the_format)
+    else
+        existing_format = GxG::DB[:roles][:formats].format_load({:uuid => the_format[:uuid]})
+        if existing_format
+            the_format[:version] = (((existing_format[:version] += 0.0001) * 10000.0).to_i.to_f / 10000.0)
+        end
+        GxG::DB[:roles][:formats].format_update(the_format)
+    end
     # ### Application
     the_format = format_template.clone
     the_format[:uuid] = :"04ce09a6-c6e8-43d9-90e3-69f34d3be0a3"
