@@ -869,7 +869,7 @@ def seed_formats()
     #   title: "Agent",
     #   version: 0.0,
     #   mime_types: "",
-    #   content: {component: "agent", type: "text/ruby", requirements: ["bootstrap"], options: {credential: "00000000-0000-4000-0000-000000000000"}, script: "", content: []}
+    #   content: {component: "agent", type: "text/ruby", requirements: ["bootstrap"], options: {}, script: "", content: []}
     # }
     #
     the_format = format_template.clone
@@ -879,7 +879,7 @@ def seed_formats()
     the_format[:version] = 0.0001
     the_format[:content] = lib_format.clone
     the_format[:content][:requirements] << "bootstrap"
-    the_format[:content][:options][:credential] = "00000000-0000-4000-0000-000000000000"
+    the_format[:content][:options] = {}
     if GxG::DB[:roles][:formats].format_list({:uuid => the_format[:uuid]}).size == 0
         GxG::DB[:roles][:formats].format_create(the_format)
     else
